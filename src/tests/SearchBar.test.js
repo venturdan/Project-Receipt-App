@@ -73,9 +73,10 @@ describe('Testando o componente SearchBar na página de Meals', () => {
 
     await waitFor(() => {
       expect(screen.queryByText(/carregando.../i)).not.toBeInTheDocument();
-      const nameFood = screen.queryByText(/timbits/i);
-      expect(nameFood).toBeInTheDocument();
     });
+
+    const nameFood = screen.queryByText(/timbits/i);
+    expect(nameFood).toBeInTheDocument();
 
     const btnSearch = screen.queryByTestId(dataTestidBtnSearch);
     act(() => {
@@ -210,7 +211,7 @@ describe('Testando o componente SearchBar na página de Drinks', () => {
 
     await waitFor(() => {
       expect(screen.queryByText(/carregando.../i)).not.toBeInTheDocument();
-      const namedrink = screen.queryByText(/rose/i);
+      const namedrink = screen.queryByText(/kir/i);
       expect(namedrink).toBeInTheDocument();
     });
 
@@ -245,7 +246,7 @@ describe('Testando o componente SearchBar na página de Drinks', () => {
     expect(global.fetch).toHaveBeenCalledWith(`https://www.thecocktaildb.com/api/json/v1/1/filter.php?i=${searchInput.value}`);
 
     await waitFor(() => {
-      expect(screen.queryByText(/rose/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/kir/i)).not.toBeInTheDocument();
     });
     screen.debug();
   });
@@ -259,7 +260,7 @@ describe('Testando o componente SearchBar na página de Drinks', () => {
       expect(screen.queryByText(/carregando.../i)).not.toBeInTheDocument();
     });
 
-    const namedrink = screen.queryByText(/rose/i);
+    const namedrink = screen.queryByText(/kir/i);
     expect(namedrink).toBeInTheDocument();
 
     const btnSearch = screen.queryByTestId(dataTestidBtnSearch);
@@ -288,7 +289,7 @@ describe('Testando o componente SearchBar na página de Drinks', () => {
     expect(global.fetch).toHaveBeenCalledWith(`https://www.thecocktaildb.com/api/json/v1/1/search.php?s=${searchInput.value}`);
 
     await waitFor(() => {
-      expect(screen.queryByText(/timbits/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/kir/i)).not.toBeInTheDocument();
       const { pathname } = history.location;
       expect(pathname).toBe('/drinks/178332');
     });
@@ -300,7 +301,7 @@ describe('Testando o componente SearchBar na página de Drinks', () => {
 
     await waitFor(() => {
       expect(screen.queryByText(/carregando.../i)).not.toBeInTheDocument();
-      const namedrink = screen.queryByText(/rose/i);
+      const namedrink = screen.queryByText(/kir/i);
       expect(namedrink).toBeInTheDocument();
     });
 
@@ -339,10 +340,9 @@ describe('Testando o componente SearchBar na página de Drinks', () => {
 
     await waitFor(() => {
       expect(screen.queryByText(/carregando.../i)).not.toBeInTheDocument();
+      const namedrink = screen.queryByText(/kir/i);
+      expect(namedrink).toBeInTheDocument();
     });
-
-    const namedrink = screen.queryByText(/rose/i);
-    expect(namedrink).toBeInTheDocument();
 
     const btnSearch = screen.queryByTestId(dataTestidBtnSearch);
     act(() => {
@@ -379,7 +379,7 @@ describe('Testando o componente SearchBar na página de Drinks', () => {
 
     await waitFor(() => {
       expect(screen.queryByText(/carregando.../i)).not.toBeInTheDocument();
-      const namedrink = screen.queryByText(/rose/i);
+      const namedrink = screen.queryByText(/kir/i);
       expect(namedrink).toBeInTheDocument();
     });
 
@@ -408,7 +408,7 @@ describe('Testando o componente SearchBar na página de Drinks', () => {
     expect(global.fetch).toHaveBeenCalledWith(`https://www.thecocktaildb.com/api/json/v1/1/search.php?f=${searchInput.value}`);
 
     await waitFor(() => {
-      expect(screen.queryByText(/rose/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/kir/i)).not.toBeInTheDocument();
     });
   });
 });
