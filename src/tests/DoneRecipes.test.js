@@ -65,10 +65,6 @@ describe('Testando a tela de Done Recipes', () => {
 
     renderWithRouterAndRedux(<App />, doneRecipesUrl);
 
-    // waitFor(() => {
-    //   expect(screen.getByText('Nenhuma receita pronta')).not.toBeInTheDocument();
-    // });
-
     expect(screen.queryByText(/spicy arrabiata penne/i)).toBeInTheDocument();
 
     localStorage.clear();
