@@ -16,7 +16,18 @@ const doneRecipesList = [
     name: 'Spicy Arrabiata Penne',
     image: 'https://www.themealdb.com/images/media/meals/ustsqw1468250014.jpg',
     doneDate: '23/06/2020',
-    tags: ['Pasta', 'Curry'],
+    tags: ['Pasta', 'Curry', 'Salt'],
+  },
+  {
+    id: '52772',
+    type: 'meal',
+    nationality: 'Japanese',
+    category: 'Chicken',
+    alcoholicOrNot: '',
+    name: 'Teriyaki Chicken Casserole',
+    image: 'https://www.themealdb.com/images/media/meals/wvpsxx1468256321.jpg',
+    doneDate: '20/06/2020',
+    tags: ['Casserole'],
   },
   {
     id: '178319',
@@ -27,7 +38,7 @@ const doneRecipesList = [
     name: 'Aquamarine',
     image: 'https://www.thecocktaildb.com/images/media/drink/zvsre31572902738.jpg',
     doneDate: '23/06/2020',
-    tags: [],
+    tags: [''],
   },
 ];
 
@@ -44,6 +55,7 @@ describe('Testando a tela de Done Recipes', () => {
   });
 
   it('se a mensagem "Nenhuma receita pronta" aparece caso não houver receitas feitas', () => {
+    // localStorage.clear();
     renderWithRouterAndRedux(<App />, doneRecipesUrl);
     const noDoneRecipesText = screen.getByText('Nenhuma receita pronta');
     expect(noDoneRecipesText).toBeInTheDocument();
@@ -53,13 +65,11 @@ describe('Testando a tela de Done Recipes', () => {
 
     renderWithRouterAndRedux(<App />, doneRecipesUrl);
 
-    waitFor(() => {
-      expect(screen.getByText('Nenhuma receita pronta')).not.toBeInTheDocument();
-    });
+    // waitFor(() => {
+    //   expect(screen.getByText('Nenhuma receita pronta')).not.toBeInTheDocument();
+    // });
 
     expect(screen.queryByText(/spicy arrabiata penne/i)).toBeInTheDocument();
-    // doneRecipesList
-    //   .map((recipe) => expect(screen.queryByText(recipe.name)).toBeInTheDocument());
 
     localStorage.clear();
   });
@@ -101,19 +111,64 @@ describe('Testando a tela de Done Recipes', () => {
     });
     localStorage.clear();
   });
-  // it('se o botão de compartilhar funciona', () => {
-  //   localStorage.setItem('doneRecipes', JSON.stringify(doneRecipesList));
-  //   const handleCopy = jest.fn();
+  it('se o botão de compartilhar funciona', async () => {
+    localStorage.setItem('doneRecipes', JSON.stringify(doneRecipesList));
+    Object.assign(navigator, {
+      ...navigator,
+      clipboard: {
+        ...navigator.clipboard,
+        writeText: () => {},
+      },
+    });
 
-  //   renderWithRouterAndRedux(<App />, doneRecipesUrl);
+    jest.spyOn(navigator.clipboard, 'writeText');
 
-  //   const shareBtn0 = screen.queryByTestId('1-horizontal-share-btn');
-  //   expect(shareBtn0).toBeInTheDocument();
+    renderWithRouterAndRedux(<App />, doneRecipesUrl);
 
-  //   userEvent.click(shareBtn0);
+    const shareBtn2 = screen.queryByTestId('2-horizontal-share-btn');
+    const shareBtn0 = screen.queryByTestId('0-horizontal-share-btn');
+    expect(shareBtn2).toBeInTheDocument();
+    act(() => {
+      userEvent.click(shareBtn2);
+    });
 
-  //   expect(handleCopy).toHaveBeenCalledWith('http://localhost:3000/drinks/178319');
+    expect(navigator.clipboard.writeText)
+      .toHaveBeenCalledWith(`${window.location.origin}/drinks/178319`);
 
-  //   localStorage.clear();
-  // });
+    await waitFor(() => {
+      expect(screen.queryByText('Link copied!')).toBeInTheDocument();
+    });
+
+    await waitFor(() => {
+      expect(screen.queryByText('Link copied!')).not.toBeInTheDocument();
+    }, { timeout: 3000 });
+
+    act(() => {
+      userEvent.click(shareBtn0);
+    });
+
+    expect(navigator.clipboard.writeText)
+      .toHaveBeenCalledWith(`${window.location.origin}/meals/52771`);
+
+    // waitForElementToBeRemoved(screen.queryByText('Link copied!'));
+
+    screen.debug();
+
+    localStorage.clear();
+  });
+
+  it('se renderiza os spans', () => {
+    localStorage.setItem('doneRecipes', JSON.stringify(doneRecipesList));
+
+    renderWithRouterAndRedux(<App />, doneRecipesUrl);
+    const tagPasta = screen.queryByTestId('0-Pasta-horizontal-tag');
+    const tagCurry = screen.queryByTestId('0-Curry-horizontal-tag');
+    const tagCasserole = screen.queryByTestId('1-Casserole-horizontal-tag');
+
+    expect(tagPasta).toBeInTheDocument();
+    expect(tagCurry).toBeInTheDocument();
+    expect(tagCasserole).toBeInTheDocument();
+
+    localStorage.clear();
+  });
 });

@@ -1,12 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom/cjs/react-router-dom.min';
-import copy from 'clipboard-copy';
 import shareIcon from '../images/shareIcon.svg';
 import drinkIcon from '../images/drinkIcon.svg';
 import mealIcon from '../images/mealIcon.svg';
 import searchIcon from '../images/searchIcon.svg';
-
-// const copy = require('clipboard-copy');
 
 function DoneRecipes() {
   const [listRecipes, setListRecipes] = useState([]);
@@ -28,13 +25,13 @@ function DoneRecipes() {
     setFilteredList(filteredRecipes);
   };
 
-  const handleCopy = (url) => {
-    const setSeconds = 3000;
-    copy(url);
+  const handleCopy = (type, id) => {
+    const seconds = 1000;
+    navigator.clipboard.writeText(`${window.location.origin}/${type}s/${id}`);
     setIsCopied(true);
     setTimeout(() => {
       setIsCopied(false);
-    }, setSeconds);
+    }, seconds);
   };
 
   return (
@@ -92,15 +89,15 @@ function DoneRecipes() {
                     {recipe.doneDate}
 
                   </span>
-                  <button onClick={ () => handleCopy(`http://localhost:3000/meals/${recipe.id}`) }>
+                  <button
+                    onClick={ () => handleCopy(recipe.type, recipe.id) }
+                  >
                     <img
                       data-testid={ `${i}-horizontal-share-btn` }
                       src={ shareIcon }
                       alt=""
                     />
                   </button>
-                  {/* {!isCopied && <span>Link copied!</span>} */}
-
                   { recipe.tags.length > 2 ? recipe.tags.slice(0, 2).map((tag, index) => (
                     <span
                       key={ index }
@@ -143,7 +140,7 @@ function DoneRecipes() {
                   <p data-testid={ `${i}-horizontal-name` }>{recipe.name}</p>
                 </Link>
                 <span data-testid={ `${i}-horizontal-done-date` }>{recipe.doneDate}</span>
-                <button onClick={ () => handleCopy(`http://localhost:3000/drinks/${recipe.id}`) }>
+                <button onClick={ () => handleCopy(recipe.type, recipe.id) }>
                   <img
                     data-testid={ `${i}-horizontal-share-btn` }
                     src={ shareIcon }
@@ -155,7 +152,7 @@ function DoneRecipes() {
           }) : <p>Nenhuma receita pronta</p>
         }
       </main>
-      {isCopied && <span>Link copied!</span>}
+      { isCopied && <span>Link copied!</span>}
     </div>
   );
 }

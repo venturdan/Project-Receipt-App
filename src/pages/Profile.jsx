@@ -5,7 +5,7 @@ import { useHistory } from 'react-router-dom';
 // const progressRecipeTest = JSON.stringify({});
 
 localStorage.setItem('user', '{"email":"email@mail.com"}');
-localStorage.setItem('doneRecipes', '[]');
+// localStorage.setItem('doneRecipes', '[]');
 localStorage.setItem('favoriterecipes', '[]');
 localStorage.setItem('inProgressRecipes', '{}');
 
