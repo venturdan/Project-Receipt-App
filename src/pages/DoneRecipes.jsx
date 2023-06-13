@@ -6,6 +6,8 @@ import drinkIcon from '../images/drinkIcon.svg';
 import mealIcon from '../images/mealIcon.svg';
 import searchIcon from '../images/searchIcon.svg';
 
+// const copy = require('clipboard-copy');
+
 function DoneRecipes() {
   const [listRecipes, setListRecipes] = useState([]);
   const [filteredList, setFilteredList] = useState([]);
