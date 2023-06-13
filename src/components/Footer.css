@@ -1,4 +1,6 @@
 .main__footer {
+  height:52px;
+  width: 360px;
   bottom: 0;
   position: fixed;
 }
