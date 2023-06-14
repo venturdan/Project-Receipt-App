@@ -1,0 +1,43 @@
+.done_recipes {
+  background-color: aquamarine;
+  max-width: 100%;
+}
+
+.done_recipes_container {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.done_recipes_card {
+  background-color: white;
+  border: 0.518px solid #b1b1b1;
+  border-radius: 5px;
+  box-sizing: border-box;
+  height: 135px;
+  left: 19px;
+  margin: 5px;
+  top: 448px;
+  width: 318px;
+}
+
+.done_recipes_card_img {
+  height: 50px;
+  width: 50px;
+}
+
+.filters_container {
+  display: flex;
+  font-size: 12px;
+  justify-content: space-evenly;
+}
+
+.filters_btn {
+  border: 2px solid #fcc436;
+  border-radius: 66.72px;
+  box-sizing: border-box;
+  height: 66.72px;
+  left: 50px;
+  top: 184.28px;
+  width: 66.72px;
+}

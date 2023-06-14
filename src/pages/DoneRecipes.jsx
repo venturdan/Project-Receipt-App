@@ -4,6 +4,7 @@ import shareIcon from '../images/shareIcon.svg';
 import drinkIcon from '../images/drinkIcon.svg';
 import mealIcon from '../images/mealIcon.svg';
 import searchIcon from '../images/searchIcon.svg';
+import './DoneRecipes.css';
 
 function DoneRecipes() {
   const [listRecipes, setListRecipes] = useState([]);
@@ -35,9 +36,10 @@ function DoneRecipes() {
   };
 
   return (
-    <div>
-      <section>
+    <div className="done_recipes">
+      <section className="filters_container">
         <button
+          className="filters_btn"
           onClick={ () => setFilteredList(listRecipes) }
           data-testid="filter-by-all-btn"
         >
@@ -45,6 +47,7 @@ function DoneRecipes() {
           All
         </button>
         <button
+          className="filters_btn"
           onClick={ () => handleFilters('drink') }
           data-testid="filter-by-drink-btn"
         >
@@ -52,6 +55,7 @@ function DoneRecipes() {
           Drinks
         </button>
         <button
+          className="filters_btn"
           onClick={ () => handleFilters('meal') }
           data-testid="filter-by-meal-btn"
         >
@@ -59,15 +63,15 @@ function DoneRecipes() {
           Meals
         </button>
       </section>
-      <main>
+      <main className="done_recipes_container">
         {
           filteredList.length > 0 ? filteredList.map((recipe, i) => {
             if (recipe.type === 'meal') {
               return (
-                <div key={ recipe.id }>
+                <div className="done_recipes_card" key={ recipe.id }>
                   <Link to={ `/meals/${recipe.id}` }>
                     <img
-                      width="50"
+                      className="done_recipes_card_img"
                       data-testid={ `${i}-horizontal-image` }
                       src={ recipe.image }
                       alt=""
@@ -120,10 +124,10 @@ function DoneRecipes() {
               );
             }
             return (
-              <div key={ recipe.id }>
+              <div className="done_recipes_card" key={ recipe.id }>
                 <Link to={ `/drinks/${recipe.id}` }>
                   <img
-                    width="50px"
+                    className="done_recipes_card_img"
                     data-testid={ `${i}-horizontal-image` }
                     src={ recipe.image }
                     alt=""
