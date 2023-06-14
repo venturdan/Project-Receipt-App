@@ -1,6 +1,7 @@
 import { useState } from 'react';
+import PropTypes from 'prop-types';
 
-function Login() {
+function Login(props) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [formValid, setFormValid] = useState(false);
@@ -23,6 +24,12 @@ function Login() {
     const { value } = event.target;
     setPassword(value);
     validateForm(email, value);
+  };
+
+  const handleSubmit = () => {
+    const { history } = props;
+    localStorage.setItem('user', JSON.stringify({ email }));
+    history.push('/meals');
   };
 
   return (
@@ -58,6 +65,7 @@ function Login() {
           data-testid="login-submit-btn"
           type="submit"
           disabled={ !formValid }
+          onClick={ handleSubmit }
         >
           Enter
         </button>
@@ -65,5 +73,11 @@ function Login() {
     </div>
   );
 }
+
+Login.propTypes = {
+  history: PropTypes.shape({
+    push: PropTypes.func,
+  }).isRequired,
+};
 
 export default Login;
