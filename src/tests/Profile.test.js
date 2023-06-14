@@ -43,5 +43,19 @@ describe('Teste do componet "Profile"', () => {
   });
 
   test('Testa se o localStorage se limpa apos clicar em logout', () => {});
-  test('', () => {});
+  test('Testa local Storage vazio', () => {
+    renderWithRouter(<Profile />);
+    screen.getByText(/example@example\.com/i);
+  });
+});
+
+describe('Teste localStorage preenchida', () => {
+  beforeEach(() => {
+    window.localStorage.setItem('user', JSON.stringify({ email: 'a@a.com' }));
+  });
+  test('Testa local Storage preenchido', () => {
+    renderWithRouter(<Profile />);
+    expect(localStorage.getItem('user')).toEqual(JSON.stringify({ email: 'a@a.com' }));
+    screen.getByText(/a@a\.com/i);
+  });
 });
