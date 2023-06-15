@@ -9,6 +9,7 @@ import Footer from './components/Footer';
 import Header from './components/Header';
 import RecipeDetails from './pages/RecipeDetails';
 import Profile from './pages/Profile';
+import DoneRecipes from './pages/DoneRecipes';
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route path="/meals/:id" component={ RecipeDetails } />
         <Route path="/meals" component={ Meals } />
         <Route path="/profile" component={ Profile } />
+        <Route path="/done-recipes" component={ DoneRecipes } />
       </Switch>
       <Footer />
     </div>
