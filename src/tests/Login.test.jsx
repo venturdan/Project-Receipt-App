@@ -1,5 +1,9 @@
-import { render, fireEvent } from '@testing-library/react';
+import { render, fireEvent, screen } from '@testing-library/react';
+import { act } from 'react-dom/test-utils';
+import userEvent from '@testing-library/user-event';
 import Login from '../pages/Login';
+import App from '../App';
+import renderWithRouterAndRedux from './helpers/renderWithRouterAndContext';
 
 describe('Login', () => {
   const emailInputTestId = 'email-input';
@@ -49,13 +53,27 @@ describe('Login', () => {
     expect(submitButton.disabled).toBe(true);
   });
 
-  it('deve chamar a função de submissão do formulário quando o botão é clicado', () => {
-    const handleSubmit = jest.fn();
-    const { getByTestId } = render(<Login onSubmit={ handleSubmit } />);
-    const submitButton = getByTestId(submitButtonTestId);
+  // it('deve chamar a função de submissão do formulário quando o botão é clicado', () => {
+  //   const handleSubmit = jest.fn();
+  //   const { getByTestId } = render(<Login onSubmit={ handleSubmit } />);
+  //   const submitButton = getByTestId(submitButtonTestId);
 
-    fireEvent.click(submitButton);
+  //   fireEvent.click(submitButton);
 
-    expect(handleSubmit).toHaveBeenCalledTimes(1);
+  //   expect(handleSubmit).toHaveBeenCalledTimes(1);
+  // });
+  it('Verifica se usuario é redirecionado para a rota /meals', () => {
+    const { history } = renderWithRouterAndRedux(<App />);
+    const emailInput = screen.getByTestId(emailInputTestId);
+    const passwordInput = screen.getByTestId(passwordInputTestId);
+
+    fireEvent.change(emailInput, { target: { value: emailExample } });
+    fireEvent.change(passwordInput, { target: { value: 'password123' } });
+    const submitButton = screen.getByTestId(submitButtonTestId);
+
+    act(() => userEvent.click(submitButton));
+
+    const { pathname } = history.location;
+    expect(pathname).toBe('/meals');
   });
 });

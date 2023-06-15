@@ -4,18 +4,25 @@ import { useHistory } from 'react-router-dom';
 // const emailTest = JSON.stringify({ email: 'email@mail.com' });
 // const progressRecipeTest = JSON.stringify({});
 
-localStorage.setItem('user', '{"email":"email@mail.com"}');
+// localStorage.setItem('user', '{"email":"email@mail.com"}');
 localStorage.setItem('doneRecipes', '[]');
 localStorage.setItem('favoriterecipes', '[]');
 localStorage.setItem('inProgressRecipes', '{}');
 
 function Profile() {
   const history = useHistory();
-  const user = JSON.parse(localStorage.getItem('user'));
+  let user;
+
+  if (localStorage.getItem('user') === null) {
+    user = { email: 'example@example.com' };
+  } else {
+    user = JSON.parse(localStorage.getItem('user'));
+  }
+
   return (
     <div>
       <h1>PROFILE</h1>
-      <p data-testid="profile-email">{ user.email}</p>
+      <p data-testid="profile-email">{ user.email }</p>
       <button
         data-testid="profile-done-btn"
         onClick={ () => {
